@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediNav CA-16 — Demystifying healthcare access for Silicon Valley youth</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1B2A4A">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== Landing page ===== -->
+<section id="landing-page">
+  <div class="about-page">
+    <div class="rep-credit">
+      <img src="liccardo.webp" alt="Rep. Sam Liccardo" class="rep-photo">
+      <div>
+        <div class="rep-name">Rep. Sam Liccardo</div>
+        <div class="rep-title">California's 16th Congressional District</div>
+      </div>
+    </div>
+
+    <div class="about-badge">CA-16 · Congressional App Challenge</div>
+    <h1>MediNav CA-16</h1>
+    <p class="about-tagline">Demystifying healthcare access for Silicon Valley youth</p>
+
+    <div class="about-block">
+      <h2>What this is</h2>
+      <p>MediNav CA-16 gathers free and low-cost mental health resources for teens on Medi-Cal in Congressional District 16 — Mountain View, Palo Alto, San Jose, and the surrounding area — into one place. Real clinics. Real hotlines. Nothing invented.</p>
+    </div>
+
+    <div class="about-block">
+      <h2>Why it exists</h2>
+      <p>CA-16 is one of the wealthiest districts in the country, and youth mental health care is still hard to find if you're on Medi-Cal. Private practices fill up fast and often skip Medi-Cal entirely. Government sites bury real help behind jargon. And renewal paperwork quietly lapses every year, cutting off coverage nobody meant to lose.</p>
+    </div>
+
+    <div class="about-block">
+      <h2>What's inside</h2>
+      <ul class="about-list">
+        <li>A directory of verified clinics that accept Medi-Cal and actually see teens</li>
+        <li>A step-by-step tracker so your Medi-Cal coverage never lapses by accident</li>
+        <li>A plain-language dictionary for confusing healthcare terms</li>
+        <li>Real crisis hotlines, one tap away, plus a basic chat assistant</li>
+        <li>Everything available in English, Spanish, Mandarin, and Vietnamese</li>
+      </ul>
+    </div>
+
+    <button class="btn-primary landing-cta about-cta">Get Started</button>
+  </div>
+</section>
+
+<!-- ===== Onboarding ===== -->
+<div class="onboarding-overlay" id="onboarding-overlay">
+  <div class="onboarding-card">
+    <h1>MediNav CA-16</h1>
+    <div class="tagline">Demystifying healthcare access for Silicon Valley youth.</div>
+
+    <div class="ob-field">
+      <label>Language / Idioma / 语言</label>
+      <div class="ob-lang-row" id="ob-lang-row">
+        <button class="ob-chip" data-lang="en">English</button>
+        <button class="ob-chip active" data-lang="es">Español</button>
+        <button class="ob-chip" data-lang="zh">中文</button>
+        <button class="ob-chip" data-lang="vi">Tiếng Việt</button>
+      </div>
+    </div>
+
+    <div class="ob-field">
+      <label data-i18n="ob_location_label">Your city (CA-16)</label>
+      <select id="ob-location-select">
+        <option value="Mountain View, CA">Mountain View</option>
+        <option value="Palo Alto, CA">Palo Alto</option>
+        <option value="San Jose, CA">San Jose</option>
+        <option value="Los Altos, CA">Los Altos</option>
+        <option value="Sunnyvale, CA">Sunnyvale</option>
+        <option value="Campbell, CA">Campbell</option>
+        <option value="Half Moon Bay, CA">Half Moon Bay</option>
+        <option value="Pacifica, CA">Pacifica</option>
+      </select>
+    </div>
+
+    <div class="ob-field">
+      <label data-i18n="ob_plan_label">Your Medi-Cal plan</label>
+      <select id="ob-plan-select">
+        <option value="SCFHP">Santa Clara Family Health Plan</option>
+        <option value="VHP">Valley Health Plan</option>
+        <option value="KAISER">Kaiser Permanente</option>
+        <option value="UNSURE">Not sure</option>
+      </select>
+    </div>
+
+    <button class="btn-primary ob-submit" id="ob-submit" data-i18n="ob_submit_btn">Get started</button>
+  </div>
+</div>
+
+<div class="app-shell" id="app-shell" style="display:none;">
+
+  <!-- ===== Sidebar / bottom nav ===== -->
+  <nav class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <div>
+        <div class="brand-name">MediNav</div>
+        <div class="brand-tagline">CA-16</div>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <button class="nav-item active" data-view="home"><span class="dot"></span> <span data-i18n="nav_home">Home</span></button>
+      <button class="nav-item" data-view="find-care"><span class="dot"></span> <span data-i18n="nav_find_care">Find Care</span></button>
+      <button class="nav-item" data-view="renewal"><span class="dot"></span> <span data-i18n="nav_renewal">Renewal Tracker</span></button>
+      <button class="nav-item" data-view="dictionary"><span class="dot"></span> <span data-i18n="nav_dictionary">Dictionary</span></button>
+      <button class="nav-item crisis" data-view="help-now">🚨 <span data-i18n="nav_help_now">Help Now</span></button>
+    </div>
+
+    <div class="profile-box" id="profile-box">
+      <!-- filled by JS -->
+      <button id="profile-edit-btn">Change</button>
+    </div>
+  </nav>
+
+  <!-- ===== Main content ===== -->
+  <main class="main">
+
+    <div class="mobile-topbar">
+      <div class="brand-name">MediNav</div>
+    </div>
+
+    <!-- ---------- HOME ---------- -->
+    <section id="view-home" class="view">
+      <div class="page-header">
+        <h1 id="home-title">Hi there 👋</h1>
+        <div class="sub" id="home-sub">Your quick-access dashboard for CA-16 mental health resources.</div>
+      </div>
+
+      <div class="lang-select" id="home-lang-select">
+        <button data-lang="en">English</button>
+        <button data-lang="es" class="active">Español</button>
+        <button data-lang="zh">中文</button>
+        <button data-lang="vi">Tiếng Việt</button>
+      </div>
+
+      <div class="jargon-tip" id="jargon-of-day"><!-- filled by JS --></div>
+
+      <div class="impact-section">
+        <div class="landing-eyebrow" data-i18n="impact_eyebrow">Real impact, not vaporware</div>
+        <div class="impact-grid">
+          <div class="impact-stat"><div class="num">7</div><div class="label" data-i18n="impact_stat1_label">Verified clinics across CA-16</div></div>
+          <div class="impact-stat"><div class="num">4</div><div class="label" data-i18n="impact_stat2_label">Languages spoken</div></div>
+          <div class="impact-stat"><div class="num">2</div><div class="label" data-i18n="impact_stat3_label">Real crisis lines, one tap away</div></div>
+          <div class="impact-stat"><div class="num">$0</div><div class="label" data-i18n="impact_stat4_label">Cost for most Medi-Cal youth mental health care</div></div>
+        </div>
+      </div>
+
+      <div class="home-tabs-section">
+        <div class="home-tab-row" id="home-tab-row">
+          <button class="home-tab active" data-tab="find-care">🔎 <span data-i18n="nav_find_care">Find Care</span></button>
+          <button class="home-tab" data-tab="renewal">📋 <span data-i18n="nav_renewal">Renewal Tracker</span></button>
+          <button class="home-tab" data-tab="dictionary">📖 <span data-i18n="nav_dictionary">Dictionary</span></button>
+          <button class="home-tab" data-tab="help-now">💬 <span data-i18n="nav_help_now">Help Now</span></button>
+        </div>
+        <div class="home-tab-preview" id="home-tab-preview"><!-- filled by JS --></div>
+      </div>
+    </section>
+
+    <!-- ---------- FIND CARE ---------- -->
+    <section id="view-find-care" class="view" style="display:none;">
+      <div class="page-header">
+        <h1 data-i18n="fc_title">Find Care</h1>
+        <div class="sub" data-i18n="fc_sub">Tap how you'd rather get support — we'll match you with real options nearby.</div>
+      </div>
+
+      <div class="lang-select" id="fc-lang-select">
+        <button data-lang="en">English</button>
+        <button data-lang="es" class="active">Español</button>
+        <button data-lang="zh">中文</button>
+        <button data-lang="vi">Tiếng Việt</button>
+      </div>
+
+      <div class="chip-row" id="fc-filter-chips"></div>
+      <div id="fc-provider-list"></div>
+
+      <div class="live-search-block">
+        <h3 data-i18n="live_search_heading">Search live, near your real location</h3>
+        <p class="preview-desc" data-i18n="live_search_sub">Uses your device's location and real Google Maps data — not hand-verified for Medi-Cal, so call ahead to confirm.</p>
+        <button class="btn-primary" id="find-nearby-btn" data-i18n="use_my_location_btn">📍 Use my location</button>
+        <div id="live-results"></div>
+      </div>
+    </section>
+
+    <!-- ---------- RENEWAL TRACKER ---------- -->
+    <section id="view-renewal" class="view" style="display:none;">
+      <div class="page-header">
+        <h1 data-i18n="rt_title">Renewal Tracker</h1>
+        <div class="sub" data-i18n="rt_sub">Follow these steps so your Medi-Cal coverage doesn't lapse.</div>
+      </div>
+
+      <div class="lang-select" id="rt-lang-select">
+        <button data-lang="en">English</button>
+        <button data-lang="es" class="active">Español</button>
+        <button data-lang="zh">中文</button>
+        <button data-lang="vi">Tiếng Việt</button>
+      </div>
+
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+
+      <div class="card" style="padding:8px 20px;">
+        <div id="checklist-items"></div>
+      </div>
+
+      <div class="alert-demo-box">
+        <div id="alert-demo-text"></div>
+        <button class="btn-secondary" id="alert-demo-btn" style="margin-top:10px;" data-i18n="rt_test_alert_btn">🔔 Test a reminder notification</button>
+      </div>
+    </section>
+
+    <!-- ---------- DICTIONARY ---------- -->
+    <section id="view-dictionary" class="view" style="display:none;">
+      <div class="page-header">
+        <h1 data-i18n="dict_title">Jargon-Buster Dictionary</h1>
+        <div class="sub" data-i18n="dict_sub">Confusing healthcare terms, translated into plain language.</div>
+      </div>
+
+      <div class="lang-select" id="dict-lang-select">
+        <button data-lang="en">English</button>
+        <button data-lang="es" class="active">Español</button>
+        <button data-lang="zh">中文</button>
+        <button data-lang="vi">Tiếng Việt</button>
+      </div>
+
+      <input type="text" class="dict-search" id="dict-search" data-i18n-ph="dict_search_ph" placeholder="Search a term...">
+      <div id="dict-list"></div>
+    </section>
+
+    <!-- ---------- HELP NOW ---------- -->
+    <section id="view-help-now" class="view" style="display:none;">
+      <div class="page-header">
+        <h1 data-i18n="help_title">Help Now</h1>
+        <div class="sub" data-i18n="help_sub">If you're struggling, you don't have to figure it out alone.</div>
+      </div>
+
+      <div class="lang-select" id="help-lang-select">
+        <button data-lang="en">English</button>
+        <button data-lang="es" class="active">Español</button>
+        <button data-lang="zh">中文</button>
+        <button data-lang="vi">Tiếng Việt</button>
+      </div>
+
+      <div class="crisis-banner">
+        <h2 data-i18n="crisis_banner_title">Talk to someone right now — free, confidential, 24/7</h2>
+        <p data-i18n="crisis_banner_sub">These are real people, not bots. Calling or texting doesn't cost anything.</p>
+        <div class="crisis-buttons">
+          <a class="crisis-btn" href="tel:988">📞 <span data-i18n="crisis_988_btn">Call 988</span></a>
+          <a class="crisis-btn" href="sms:988">💬 <span data-i18n="crisis_988_text_btn">Text 988</span></a>
+          <a class="crisis-btn secondary" href="tel:8008435200">📞 <span data-i18n="crisis_cycl_btn">CA Youth Crisis Line</span></a>
+        </div>
+      </div>
+
+      <h3 style="color:var(--ink-navy); margin-bottom:12px;" data-i18n="chatbot_heading">Or chat here first</h3>
+      <div class="chat-window">
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-suggestions" id="chat-suggestions"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" data-i18n-ph="chat_input_ph" placeholder="Type a message...">
+          <button class="btn-secondary" id="chat-mic-btn" type="button" title="Voice input">🎤</button>
+          <button class="btn-primary" id="chat-send" data-i18n="send_btn">Send</button>
+        </div>
+      </div>
+      <div class="bot-disclaimer" data-i18n="bot_disclaimer">This chat uses simple keyword matching, not a real AI — for anything serious, please use the hotlines above.</div>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {
+        // Fails silently on file:// or unsupported browsers — the app
+        // still works normally, it just won't cache for offline use.
+      });
+    });
+  }
+</script>
+</body>
+</html>

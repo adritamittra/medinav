@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.adritamittra.twa",
+        "sha256_cert_fingerprints": ["E4:41:ED:A8:19:E4:A3:B9:C6:96:90:59:C1:D7:D6:C0:6C:50:92:CA:8C:B2:A2:72:21:92:0F:26:D9:94:13:FD"]
+      }
+    }]
